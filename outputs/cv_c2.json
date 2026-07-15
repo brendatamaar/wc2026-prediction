@@ -1,0 +1,158 @@
+{
+  "target": "goals",
+  "scores": [
+    {
+      "alpha_delta": 0.1,
+      "alpha_conf": 0.1,
+      "score": 216.07894283498294
+    },
+    {
+      "alpha_delta": 0.1,
+      "alpha_conf": 0.3,
+      "score": 215.06147320567652
+    },
+    {
+      "alpha_delta": 0.1,
+      "alpha_conf": 1.0,
+      "score": 213.82295530667886
+    },
+    {
+      "alpha_delta": 0.1,
+      "alpha_conf": 3.0,
+      "score": 213.0056868579455
+    },
+    {
+      "alpha_delta": 0.1,
+      "alpha_conf": 10.0,
+      "score": 212.5790907479303
+    },
+    {
+      "alpha_delta": 0.3,
+      "alpha_conf": 0.1,
+      "score": 181.6028352897537
+    },
+    {
+      "alpha_delta": 0.3,
+      "alpha_conf": 0.3,
+      "score": 180.9848263543311
+    },
+    {
+      "alpha_delta": 0.3,
+      "alpha_conf": 1.0,
+      "score": 180.08896065848816
+    },
+    {
+      "alpha_delta": 0.3,
+      "alpha_conf": 3.0,
+      "score": 179.39540773341037
+    },
+    {
+      "alpha_delta": 0.3,
+      "alpha_conf": 10.0,
+      "score": 179.06766916409686
+    },
+    {
+      "alpha_delta": 1.0,
+      "alpha_conf": 0.1,
+      "score": 164.04147679470861
+    },
+    {
+      "alpha_delta": 1.0,
+      "alpha_conf": 0.3,
+      "score": 163.8424684765292
+    },
+    {
+      "alpha_delta": 1.0,
+      "alpha_conf": 1.0,
+      "score": 163.59094728801188
+    },
+    {
+      "alpha_delta": 1.0,
+      "alpha_conf": 3.0,
+      "score": 163.50739075683836
+    },
+    {
+      "alpha_delta": 1.0,
+      "alpha_conf": 10.0,
+      "score": 164.04589707579458
+    },
+    {
+      "alpha_delta": 3.0,
+      "alpha_conf": 0.1,
+      "score": 163.64448344283116
+    },
+    {
+      "alpha_delta": 3.0,
+      "alpha_conf": 0.3,
+      "score": 163.6046396130164
+    },
+    {
+      "alpha_delta": 3.0,
+      "alpha_conf": 1.0,
+      "score": 163.71318258286908
+    },
+    {
+      "alpha_delta": 3.0,
+      "alpha_conf": 3.0,
+      "score": 164.03925661193958
+    },
+    {
+      "alpha_delta": 3.0,
+      "alpha_conf": 10.0,
+      "score": 165.2577469156305
+    },
+    {
+      "alpha_delta": 10.0,
+      "alpha_conf": 0.1,
+      "score": 168.4875737326775
+    },
+    {
+      "alpha_delta": 10.0,
+      "alpha_conf": 0.3,
+      "score": 168.46972105032617
+    },
+    {
+      "alpha_delta": 10.0,
+      "alpha_conf": 1.0,
+      "score": 168.66113439547098
+    },
+    {
+      "alpha_delta": 10.0,
+      "alpha_conf": 3.0,
+      "score": 169.09666569499075
+    },
+    {
+      "alpha_delta": 10.0,
+      "alpha_conf": 10.0,
+      "score": 170.4586101657526
+    }
+  ],
+  "selected": {
+    "alpha_delta": 1.0,
+    "alpha_conf": 3.0
+  },
+  "config_snapshot": {
+    "margin_cap_goals": 5,
+    "recency_half_life_days": 21,
+    "fit_date": "2026-07-14",
+    "cv": {
+      "folds": 10,
+      "fold_rule": "match_id % folds",
+      "alpha_delta_grid": [
+        0.1,
+        0.3,
+        1.0,
+        3.0,
+        10.0
+      ],
+      "alpha_conf_grid": [
+        0.1,
+        0.3,
+        1.0,
+        3.0,
+        10.0
+      ],
+      "heldout_metric": "poisson_nll_on_raw_goals_unweighted"
+    }
+  }
+}

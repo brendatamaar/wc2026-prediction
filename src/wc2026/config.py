@@ -48,6 +48,24 @@ class Pure2026Config:
 
 
 @dataclass(frozen=True)
+class CVConfig:
+    folds: int
+    fold_rule: str
+    alpha_delta_grid: tuple[float, ...]
+    alpha_conf_grid: tuple[float, ...]
+    heldout_metric: str
+
+
+@dataclass(frozen=True)
+class Pure2026V2Config:
+    margin_cap_goals: float
+    recency_half_life_days: float
+    fit_date: str
+    cv: CVConfig
+    gh_nodes: int
+
+
+@dataclass(frozen=True)
 class ShootoutRecord:
     played: int
     won: int
@@ -76,6 +94,7 @@ class MarketReference:
 class ModelConfig:
     layered: LayeredConfig
     pure_2026: Pure2026Config
+    pure_2026_v2: Pure2026V2Config
     output: OutputConfig
     market_reference: MarketReference
 
@@ -105,6 +124,22 @@ def load_config(path: str | Path) -> ModelConfig:
         targets=tuple(pure["targets"]),
     )
 
+    pure_v2 = raw["pure_2026_v2"]
+    cv_raw = pure_v2["cv"]
+    pure_2026_v2 = Pure2026V2Config(
+        margin_cap_goals=pure_v2["margin_cap_goals"],
+        recency_half_life_days=pure_v2["recency_half_life_days"],
+        fit_date=pure_v2["fit_date"],
+        cv=CVConfig(
+            folds=cv_raw["folds"],
+            fold_rule=cv_raw["fold_rule"],
+            alpha_delta_grid=tuple(cv_raw["alpha_delta_grid"]),
+            alpha_conf_grid=tuple(cv_raw["alpha_conf_grid"]),
+            heldout_metric=cv_raw["heldout_metric"],
+        ),
+        gh_nodes=pure_v2["gh_nodes"],
+    )
+
     out = raw["output"]
     output = OutputConfig(
         max_goals_grid=out["max_goals_grid"],
@@ -124,5 +159,9 @@ def load_config(path: str | Path) -> ModelConfig:
     )
 
     return ModelConfig(
-        layered=layered, pure_2026=pure_2026, output=output, market_reference=market
+        layered=layered,
+        pure_2026=pure_2026,
+        pure_2026_v2=pure_2026_v2,
+        output=output,
+        market_reference=market,
     )

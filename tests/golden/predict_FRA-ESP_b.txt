@@ -1,0 +1,30 @@
+Fitted strengths [B/pure-xg] on 100 WC2026 matches, ridge α=1 (SEs: exact Hessian of the penalized objective):
+  team                     att             def
+  France        +0.523 ± 0.295  +0.466 ± 0.395
+  Spain         +0.522 ± 0.304  +0.634 ± 0.419
+  England       +0.266 ± 0.326  +0.134 ± 0.356
+  Argentina     +0.334 ± 0.303  +0.389 ± 0.392
+
+Layer 3 (availability): no suspensions apply to this fixture.
+
+==========================================
+  France  vs  Spain          [model: B/pure-xg]
+==========================================
+  P(France win): 31.2%
+  P(Draw):       27.9%
+  P(Spain win):  40.8%
+
+  Most likely scores (top 8):
+    1-1  →  13.1%
+    0-1  →  12.3%
+    1-0  →  10.4%
+    0-0  →  9.7%
+    1-2  →  8.3%
+    0-2  →  7.8%
+    2-1  →  7.0%
+    2-0  →  5.5%
+
+  P(France advance): 44.2%
+  ET at λ×0.33; penalties p(France)=0.48
+  Assumptions: ridge=1, target=xg, WC2026-only (100 matches), no τ, no Layer 2 form multiplier, Layer 3 availability applied
+==========================================

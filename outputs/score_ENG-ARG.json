@@ -1,0 +1,35 @@
+{
+  "fixture": "ENG-ARG",
+  "result": {
+    "home_goals": 3,
+    "away_goals": 2,
+    "outcome": "H"
+  },
+  "scores": [
+    {
+      "model": "a",
+      "wdw_log_loss": 1.3104049219428953,
+      "scoreline_log_loss": 4.518178830655727
+    },
+    {
+      "model": "b",
+      "wdw_log_loss": 1.298347826887861,
+      "scoreline_log_loss": 4.074457463896896
+    },
+    {
+      "model": "c",
+      "wdw_log_loss": 0.9704175931305888,
+      "scoreline_log_loss": 3.360499097753018
+    },
+    {
+      "model": "b2",
+      "wdw_log_loss": 1.3260767376734617,
+      "scoreline_log_loss": 4.296103732071066
+    },
+    {
+      "model": "c2",
+      "wdw_log_loss": 0.9256623623000639,
+      "scoreline_log_loss": 3.5202399126888215
+    }
+  ]
+}

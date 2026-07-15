@@ -44,6 +44,19 @@
       "goals"
     ]
   },
+  "pure_2026_v2": {
+    "margin_cap_goals": 5,
+    "recency_half_life_days": 21,
+    "fit_date": "2026-07-14",
+    "cv": {
+      "folds": 10,
+      "fold_rule": "match_id % folds",
+      "alpha_delta_grid": [0.1, 0.3, 1.0, 3.0, 10.0],
+      "alpha_conf_grid": [0.1, 0.3, 1.0, 3.0, 10.0],
+      "heldout_metric": "poisson_nll_on_raw_goals_unweighted"
+    },
+    "gh_nodes": 7
+  },
   "output": {
     "max_goals_grid": 10,
     "et_lambda_factor": 0.3333,

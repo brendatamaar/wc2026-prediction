@@ -39,6 +39,12 @@ TEAM_ALIASES: dict[str, str] = {
 #: :func:`validate_team_coverage`.
 MIN_HISTORICAL_MATCHES = 20
 
+#: DOCS_C2.md section 1.1: the six confederations every WC2026 team must map
+#: to in ``confederations.json``.
+ALLOWED_CONFEDERATIONS: frozenset[str] = frozenset(
+    {"UEFA", "CONMEBOL", "CONCACAF", "CAF", "AFC", "OFC"}
+)
+
 
 def to_historical_name(team: str) -> str:
     """Resolve a WC2026-file team name to its historical-file spelling."""
@@ -182,6 +188,39 @@ def validate_team_coverage(
         raise DataValidationError(
             f"teams with fewer than {MIN_HISTORICAL_MATCHES} historical matches "
             f"since 2010: " + "; ".join(shortfall)
+        )
+
+
+def load_confederations(path: str | Path) -> dict[str, str]:
+    """Load ``confederations.json`` (DOCS_C2.md section 1.1): team -> confederation.
+
+    ``_meta`` is dropped; validation that every WC2026 team resolves to one of
+    the six confederations is :func:`validate_confederation_coverage`, run at
+    load time by the C2/B2 predict path (fail loudly, per DOCS_C2.md section 1.1).
+    """
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    return dict(raw["teams"])
+
+
+def validate_confederation_coverage(
+    wc2026_matches: pd.DataFrame, confederations: dict[str, str]
+) -> None:
+    """Fail loudly unless every wc2026_matches.csv team maps to one of
+    :data:`ALLOWED_CONFEDERATIONS` (DOCS_C2.md section 1.1)."""
+    wc_teams = sorted(set(wc2026_matches["home_team"]) | set(wc2026_matches["away_team"]))
+
+    missing = [t for t in wc_teams if t not in confederations]
+    if missing:
+        raise DataValidationError(
+            f"confederations.json: no confederation mapping for team(s) {missing}"
+        )
+
+    bad = {
+        t: confederations[t] for t in wc_teams if confederations[t] not in ALLOWED_CONFEDERATIONS
+    }
+    if bad:
+        raise DataValidationError(
+            f"confederations.json: unrecognized confederation value(s) {bad}"
         )
 
 

@@ -14,9 +14,11 @@ from wc2026.data import (
     TEAM_ALIASES,
     DataValidationError,
     join_exposure,
+    load_confederations,
     load_historical_results,
     load_wc2026_matches,
     to_historical_name,
+    validate_confederation_coverage,
     validate_team_coverage,
 )
 
@@ -255,6 +257,44 @@ def test_join_exposure_joins_host_nation_swapped_order_rows(data_dir: Path) -> N
         assert len(row) == 1, f"{home} vs {away} on {date} not found"
         assert row["exposure"].iloc[0] == pytest.approx(1.0)
         assert row["neutral"].iloc[0] == False  # noqa: E712 -- home_adv = 1
+
+
+# --- confederations.json (DOCS_C2.md section 1.1) --------------------------
+
+
+def test_load_confederations_real_file(data_dir: Path) -> None:
+    confederations = load_confederations(data_dir / "confederations.json")
+    assert len(confederations) == 48
+    assert confederations["France"] == "UEFA"
+    assert confederations["Argentina"] == "CONMEBOL"
+    assert "_meta" not in confederations
+
+
+def test_validate_confederation_coverage_passes_on_real_data(data_dir: Path) -> None:
+    wc2026 = load_wc2026_matches(data_dir / "wc2026_matches.csv")
+    confederations = load_confederations(data_dir / "confederations.json")
+    validate_confederation_coverage(wc2026, confederations)  # must not raise
+
+
+def test_validate_confederation_coverage_rejects_missing_team(data_dir: Path) -> None:
+    wc2026 = load_wc2026_matches(data_dir / "wc2026_matches.csv")
+    confederations = load_confederations(data_dir / "confederations.json")
+    del confederations["France"]
+    with pytest.raises(DataValidationError, match="France"):
+        validate_confederation_coverage(wc2026, confederations)
+
+
+def test_validate_confederation_coverage_rejects_unrecognized_value(
+    data_dir: Path,
+) -> None:
+    wc2026 = load_wc2026_matches(data_dir / "wc2026_matches.csv")
+    confederations = load_confederations(data_dir / "confederations.json")
+    confederations["France"] = "EUFA"  # typo'd confederation
+    with pytest.raises(DataValidationError, match="France"):
+        validate_confederation_coverage(wc2026, confederations)
+
+
+# --- join_exposure -----------------------------------------------------------
 
 
 def test_join_exposure_rejects_ambiguous_match(data_dir: Path, tmp_path: Path) -> None:

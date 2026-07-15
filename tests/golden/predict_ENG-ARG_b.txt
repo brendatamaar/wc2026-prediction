@@ -1,0 +1,31 @@
+Fitted strengths [B/pure-xg] on 100 WC2026 matches, ridge α=1 (SEs: exact Hessian of the penalized objective):
+  team                     att             def
+  France        +0.523 ± 0.295  +0.466 ± 0.395
+  Spain         +0.522 ± 0.304  +0.634 ± 0.419
+  England       +0.266 ± 0.326  +0.134 ± 0.356
+  Argentina     +0.334 ± 0.303  +0.389 ± 0.392
+
+Layer 3 (availability):
+  Jarell Quansah (England, Defender, out) [defender/goalkeeper]: mins_share=0.0168 -> ×1.0034 on Argentina's λ
+
+==========================================
+  England  vs  Argentina     [model: B/pure-xg]
+==========================================
+  P(England win):   27.3%
+  P(Draw):          26.2%
+  P(Argentina win): 46.5%
+
+  Most likely scores (top 8):
+    1-1  →  12.4%
+    0-1  →  11.7%
+    1-2  →  9.1%
+    0-2  →  8.6%
+    1-0  →  8.5%
+    0-0  →  8.0%
+    2-1  →  6.6%
+    2-2  →  4.8%
+
+  P(England advance): 38.2%
+  ET at λ×0.33; penalties p(England)=0.43
+  Assumptions: ridge=1, target=xg, WC2026-only (100 matches), no τ, no Layer 2 form multiplier, Layer 3 availability applied
+==========================================

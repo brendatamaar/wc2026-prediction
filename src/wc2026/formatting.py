@@ -11,11 +11,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .cv import CVResult
 from .data import SEMIFINALISTS
 from .dixon_coles import DixonColesFit
+from .gh_average import GHOutcome
 from .model_layered import AvailabilityAdjustment, FormFactor
 from .model_pure import PureModelFit
+from .model_pure_v2 import PureModelFitV2
 from .outcomes import FixtureOutcome
+from .score import MODEL_LABEL, ModelScore, RealizedResult
 
 RULE = "=" * 42
 
@@ -71,6 +75,84 @@ def format_pure_strengths(fit: PureModelFit, model_label: str) -> str:
         att = f"{fit.att[team]:+.3f} ± {fit.se_att[team]:.3f}"
         deff = f"{fit.deff[team]:+.3f} ± {fit.se_def[team]:.3f}"
         lines.append(f"  {team:<12}{att:>16}{deff:>16}")
+    return "\n".join(lines)
+
+
+def format_pure_strengths_v2(fit: PureModelFitV2, model_label: str) -> str:
+    """Honesty output for C2/B2: composed att/def plus the confederation-mean
+    / team-offset decomposition that produces them (DOCS_C2.md section 2).
+    No per-team SEs here -- DOCS_C2.md section 4's Gauss-Hermite uncertainty
+    is fixture-specific (Sigma_u depends on which two teams are playing), so
+    it's reported per-prediction by :func:`format_gh_diagnostics`, not here."""
+    lines = [
+        f"Fitted strengths [{model_label}] on {fit.n_matches} WC2026 matches, "
+        f"alpha_delta={fit.alpha_delta:g} alpha_conf={fit.alpha_conf:g} "
+        f"(confederation-pooled; fixture-level SEs in the GH block below):",
+        f"  {'team':<12}{'confederation':<14}{'att':>10}{'def':>10}"
+        f"{'(m_att+d_att)':>16}{'(m_def+d_def)':>16}",
+    ]
+    for team in SEMIFINALISTS:
+        conf = fit.confederations[team]
+        att_decomp = f"{fit.m_att[conf]:+.3f}{fit.delta_att[team]:+.3f}"
+        def_decomp = f"{fit.m_def[conf]:+.3f}{fit.delta_def[team]:+.3f}"
+        lines.append(
+            f"  {team:<12}{conf:<14}{fit.att[team]:>+10.4f}{fit.deff[team]:>+10.4f}"
+            f"{att_decomp:>16}{def_decomp:>16}"
+        )
+    return "\n".join(lines)
+
+
+def format_gh_diagnostics(
+    model_label: str, gh: GHOutcome, dispersion_phi: float, p_eff: float
+) -> str:
+    """DOCS_C2.md section 4 / DOCS_B2.md section 3: the Gauss-Hermite
+    uncertainty-propagation report -- Sigma_u's diagonal as +-SE on each ln
+    lambda, the node count K, and the dispersion diagnostics (phi_hat, p_eff)
+    that scaled Sigma_u in the first place."""
+    se_home, se_away = gh.se_log_lambda()
+    ln_home, ln_away = gh.mean_log_lambda
+    return "\n".join(
+        [
+            f"Uncertainty propagation [{model_label}] (K={gh.gh_nodes} nodes):",
+            f"  ln λ({gh.outcome.home_team}) = {ln_home:+.4f} ± {se_home:.4f}",
+            f"  ln λ({gh.outcome.away_team}) = {ln_away:+.4f} ± {se_away:.4f}",
+            f"  dispersion φ̂={dispersion_phi:.4f}, p_eff={p_eff:.2f}",
+        ]
+    )
+
+
+def format_cv_report(model_label: str, result: CVResult) -> str:
+    """DOCS_C2.md section 3 ``wc2026 cv`` output: the full 5x5 held-out-NLL
+    grid plus the selected (alpha_delta, alpha_conf) pair, for one target."""
+    alpha_delta_grid = sorted({ad for ad, _ in result.scores})
+    alpha_conf_grid = sorted({am for _, am in result.scores})
+
+    header = ["α_δ \\ α_m"] + [f"{am:g}" for am in alpha_conf_grid]
+    table_rows = [
+        [f"{ad:g}"] + [f"{result.scores[(ad, am)]:.2f}" for am in alpha_conf_grid]
+        for ad in alpha_delta_grid
+    ]
+    widths = [
+        max(len(header[c]), *(len(r[c]) for r in table_rows)) for c in range(len(header))
+    ]
+
+    def fmt_row(cells: list[str]) -> str:
+        return "  " + "  ".join(cell.ljust(w) for cell, w in zip(cells, widths))
+
+    cv_meta = result.config_snapshot["cv"]
+    lines = [
+        f"CV grid search [{model_label}] target={result.target}, "
+        f"{len(alpha_delta_grid)}x{len(alpha_conf_grid)} grid, "
+        f"{cv_meta['folds']}-fold, held-out metric={cv_meta['heldout_metric']}:",
+        fmt_row(header),
+        fmt_row(["-" * w for w in widths]),
+    ]
+    lines += [fmt_row(r) for r in table_rows]
+    selected_score = result.scores[(result.selected_alpha_delta, result.selected_alpha_conf)]
+    lines.append(
+        f"  Selected: α_δ={result.selected_alpha_delta:g}, "
+        f"α_m={result.selected_alpha_conf:g} (held-out NLL={selected_score:.2f})"
+    )
     return "\n".join(lines)
 
 
@@ -234,6 +316,38 @@ def format_sweep_table(home_team: str, away_team: str, rows: list[SweepRow]) -> 
     lines = [
         f"Model A form-weight sweep — {home_team} vs {away_team} "
         f"(Layer 3 fixed at its configured value):",
+        fmt_row(headers),
+        fmt_row(["-" * w for w in widths]),
+    ]
+    lines += [fmt_row(r) for r in table_rows]
+    return "\n".join(lines)
+
+
+def format_score_table(
+    home_team: str, away_team: str, result: RealizedResult, scores: list[ModelScore]
+) -> str:
+    """DOCS_C2.md section 5 ``wc2026 score``: grades every model's
+    pre-registered dump against the realized result -- models never run for
+    this fixture (no dump on disk) show n/a in both columns."""
+
+    def cell(x: float | None) -> str:
+        return f"{x:.4f}" if x is not None else "n/a"
+
+    headers = ["model", "W/D/W log-loss", "scoreline log-loss"]
+    table_rows = [
+        [MODEL_LABEL[s.model], cell(s.wdw_log_loss), cell(s.scoreline_log_loss)]
+        for s in scores
+    ]
+    widths = [
+        max(len(headers[c]), *(len(r[c]) for r in table_rows)) for c in range(len(headers))
+    ]
+
+    def fmt_row(cells: list[str]) -> str:
+        return "  " + "  ".join(cell.ljust(w) for cell, w in zip(cells, widths))
+
+    lines = [
+        f"Score — {home_team} vs {away_team}, realized "
+        f"{result.home_goals}-{result.away_goals} ({result.outcome}):",
         fmt_row(headers),
         fmt_row(["-" * w for w in widths]),
     ]

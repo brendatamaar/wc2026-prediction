@@ -1,0 +1,158 @@
+{
+  "target": "xg",
+  "scores": [
+    {
+      "alpha_delta": 0.1,
+      "alpha_conf": 0.1,
+      "score": 171.0823885738607
+    },
+    {
+      "alpha_delta": 0.1,
+      "alpha_conf": 0.3,
+      "score": 170.85564594308175
+    },
+    {
+      "alpha_delta": 0.1,
+      "alpha_conf": 1.0,
+      "score": 170.60078847825608
+    },
+    {
+      "alpha_delta": 0.1,
+      "alpha_conf": 3.0,
+      "score": 170.46330492750405
+    },
+    {
+      "alpha_delta": 0.1,
+      "alpha_conf": 10.0,
+      "score": 170.41031727235043
+    },
+    {
+      "alpha_delta": 0.3,
+      "alpha_conf": 0.1,
+      "score": 163.87832961719892
+    },
+    {
+      "alpha_delta": 0.3,
+      "alpha_conf": 0.3,
+      "score": 163.70909643908277
+    },
+    {
+      "alpha_delta": 0.3,
+      "alpha_conf": 1.0,
+      "score": 163.57264915216658
+    },
+    {
+      "alpha_delta": 0.3,
+      "alpha_conf": 3.0,
+      "score": 163.6071382974389
+    },
+    {
+      "alpha_delta": 0.3,
+      "alpha_conf": 10.0,
+      "score": 163.80678924157291
+    },
+    {
+      "alpha_delta": 1.0,
+      "alpha_conf": 0.1,
+      "score": 161.40890682390216
+    },
+    {
+      "alpha_delta": 1.0,
+      "alpha_conf": 0.3,
+      "score": 161.38308734851364
+    },
+    {
+      "alpha_delta": 1.0,
+      "alpha_conf": 1.0,
+      "score": 161.6146820716067
+    },
+    {
+      "alpha_delta": 1.0,
+      "alpha_conf": 3.0,
+      "score": 162.1664573674814
+    },
+    {
+      "alpha_delta": 1.0,
+      "alpha_conf": 10.0,
+      "score": 163.28224897266728
+    },
+    {
+      "alpha_delta": 3.0,
+      "alpha_conf": 0.1,
+      "score": 164.36882353913086
+    },
+    {
+      "alpha_delta": 3.0,
+      "alpha_conf": 0.3,
+      "score": 164.4398861846799
+    },
+    {
+      "alpha_delta": 3.0,
+      "alpha_conf": 1.0,
+      "score": 164.97169769578355
+    },
+    {
+      "alpha_delta": 3.0,
+      "alpha_conf": 3.0,
+      "score": 165.9129982624583
+    },
+    {
+      "alpha_delta": 3.0,
+      "alpha_conf": 10.0,
+      "score": 167.79790663623305
+    },
+    {
+      "alpha_delta": 10.0,
+      "alpha_conf": 0.1,
+      "score": 168.45830029917641
+    },
+    {
+      "alpha_delta": 10.0,
+      "alpha_conf": 0.3,
+      "score": 168.55600730011838
+    },
+    {
+      "alpha_delta": 10.0,
+      "alpha_conf": 1.0,
+      "score": 169.20599748068267
+    },
+    {
+      "alpha_delta": 10.0,
+      "alpha_conf": 3.0,
+      "score": 170.29715067187269
+    },
+    {
+      "alpha_delta": 10.0,
+      "alpha_conf": 10.0,
+      "score": 172.48323428489073
+    }
+  ],
+  "selected": {
+    "alpha_delta": 1.0,
+    "alpha_conf": 0.3
+  },
+  "config_snapshot": {
+    "margin_cap_goals": 5,
+    "recency_half_life_days": 21,
+    "fit_date": "2026-07-14",
+    "cv": {
+      "folds": 10,
+      "fold_rule": "match_id % folds",
+      "alpha_delta_grid": [
+        0.1,
+        0.3,
+        1.0,
+        3.0,
+        10.0
+      ],
+      "alpha_conf_grid": [
+        0.1,
+        0.3,
+        1.0,
+        3.0,
+        10.0
+      ],
+      "heldout_metric": "poisson_nll_on_raw_goals_unweighted"
+    }
+  }
+}

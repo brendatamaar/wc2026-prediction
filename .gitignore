@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .claude/settings.local.json
+DOCS.md
+DOCS_B2.md
+DOCS_C2.md
+NOTES.md
