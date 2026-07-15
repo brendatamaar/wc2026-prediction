@@ -1,0 +1,60 @@
+category,metric,France,Spain,England,Argentina
+attack,Goals,16,11,13,17
+attack,Assists,14,8,10,10
+attack,Attempts At Goal,110,110,94,98
+attack,Attempts On Target,47,40,39,41
+attack,Off-Target Attempts,45,47,34,40
+attack,Attempts At Goal Conv. Rate (%),15,10,14,17
+attack,Attempts Inside the Penalty Area,61,66,71,58
+attack,Attempts Outside the Penalty Area,49,44,23,40
+attack,Headed Attempts at Goal,10,16,24,18
+attack,xG,13.31,12.75,12.23,13.9
+attack,xG Efficiency,1.2x,0.86x,1.06x,1.22x
+attack,Corners,41,44,35,31
+attack,Possession Control (%),53,60,52,55
+distribution,Passes,3369,4075,3126,4162
+distribution,Passing Accuracy (%),90,91,90,91
+distribution,Crosses,99,146,147,82
+distribution,Crossing Accuracy (%),16,21,28,34
+distribution,Defensive Linebreaks Attempted,132,156,162,108
+distribution,Defensive Linebreaks Acc (%),67,67,65,60
+distribution,Switches of Play Attempted,31,38,41,28
+distribution,Switches of Play Acc (%),97,97,78,93
+defending,Own Goals,0,0,0,0
+defending,Goals Conceded,2,1,6,6
+defending,Forced Turnovers,249,289,210,258
+defending,Ball Recovery Time (s),87.86,69.44,88.8,92.96
+defending,Defensive Pressures Applied,1339,1332,1388,1421
+defending,Defensive Pressures Directly Applied,221,199,254,253
+discipline,Fouls Against,59,68,62,73
+discipline,Fouls For,54,55,87,68
+discipline,Yellow Cards,4,5,7,6
+discipline,Red Cards,0,0,1,0
+discipline,Indirect Red Cards,0,0,0,0
+discipline,Offsides,7,12,11,18
+goalkeeping,Clean Sheets,4,5,2,2
+goalkeeping,Goals Conceded,2,1,6,6
+goalkeeping,Goalkeeper Saves,11,10,14,8
+goalkeeping,Goalkeeper Actions Inside the Penalty Area,66,85,116,76
+goalkeeping,Goalkeeper Actions Outside the Penalty Area,53,65,94,64
+goalkeeping_derived,Save Rate (%),84.6,90.9,70.0,57.1
+goalkeeping_derived,xG Against (sum of per-match),3.9,2.7,6.63,4.26
+goalkeeping_derived,Defense+GK Overperformance (xGA - GA),1.9,1.7,0.63,-1.74
+goalkeeping_derived,Goals Conceded per 90 (nominal),0.33,0.17,0.95,0.9
+goalkeeping_derived,Nominal Minutes Played,540,540,570,600
+goalkeeping_derived,Shootouts All-Time (Played),11,14,12,23
+goalkeeping_derived,Shootouts All-Time (Won),5,7,4,15
+goalkeeping_derived,Shootout Win Rate All-Time (%),45.5,50.0,33.3,65.2
+movement,Offers To Receive,2020,2993,2566,2541
+movement,Offers In Behind,594,863,633,669
+movement,Offers In Between,651,1063,876,919
+movement,Offers In Front,775,1067,1057,953
+movement,Offers Inside Team Shape,1107,1748,1432,1375
+movement,Offers Outside Team Shape,913,1245,1134,1166
+movement,Receptions In Behind,90,99,102,64
+movement,Receptions Between Midfield And Defensive Line,675,904,566,691
+movement,Receptions Under Pressure,1096,1351,1076,1315
+physical,Average Speed (km/h),5.95,6.08,5.96,5.61
+physical,High Speed Running,6735,7541,7510,7039
+physical,Sprints,2377,2633,2711,2435
+physical,Total Distance (m),658094.66,684540.12,703498.87,706450.8

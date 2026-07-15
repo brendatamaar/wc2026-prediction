@@ -1,0 +1,33 @@
+{
+  "as_of": "2026-07-13",
+  "note": "MUST be refreshed with a news sweep for all four squads shortly before each kickoff.",
+  "suspensions": [
+    {
+      "team": "England",
+      "player": "Jarell Quansah",
+      "position": "Defender",
+      "out_for": [
+        "Semifinal vs Argentina (2026-07-15)"
+      ],
+      "reason": "FIFA two-match ban for serious foul play (red card, R16 vs Mexico, 2026-07-06, min 54). First match served in QF vs Norway.",
+      "returns": "Final, if England qualify"
+    }
+  ],
+  "injury_watch": [
+    {
+      "team": "England",
+      "player": "Reece James",
+      "note": "Hamstring, managed since group stage; played 49 min as sub in QF. Verify before kickoff."
+    },
+    {
+      "team": "England",
+      "player": "Jordan Henderson",
+      "note": "Wrist surgery mid-tournament; unused sub in QF. Squad-depth concern only."
+    }
+  ],
+  "confirmed_clean": [
+    "France",
+    "Spain",
+    "Argentina"
+  ]
+}

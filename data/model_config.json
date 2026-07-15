@@ -1,0 +1,84 @@
+{
+  "layered": {
+    "history_start": "2010-01-01",
+    "half_life_years": 2.0,
+    "baseline_ridge_alpha": 0.01,
+    "competition_weights": {
+      "exact:FIFA World Cup": 1.0,
+      "contains:qualification": 0.8,
+      "contains:UEFA Euro|Copa Am|African Cup|Africa Cup|Asian Cup|Gold Cup": 0.85,
+      "exact:UEFA Nations League": 0.7,
+      "exact:Friendly": 0.5,
+      "default": 0.7
+    },
+    "england_regime": {
+      "start": "2025-01-01",
+      "pre_regime_weight_multiplier": 0.5,
+      "rationale": "manager change = identity discontinuity; user-motivated"
+    },
+    "form_blend_weight_w": 0.3,
+    "form_sweep": [
+      0.0,
+      0.3,
+      0.5
+    ],
+    "form_clip": [
+      0.7,
+      1.4
+    ],
+    "replacement_discount": 0.6,
+    "fatigue_modifier": {
+      "enabled": false,
+      "note": "ARG 600 nominal min & 3 days rest; off by default"
+    }
+  },
+  "pure_2026": {
+    "ridge_alpha_default": 1.0,
+    "ridge_sweep": [
+      0.3,
+      1.0,
+      3.0
+    ],
+    "targets": [
+      "xg",
+      "goals"
+    ]
+  },
+  "output": {
+    "max_goals_grid": 10,
+    "et_lambda_factor": 0.3333,
+    "pen_base": 0.5,
+    "pen_tilt_cap": 0.07,
+    "shootout_history_alltime": {
+      "Argentina": {
+        "played": 23,
+        "won": 15
+      },
+      "Spain": {
+        "played": 14,
+        "won": 7
+      },
+      "France": {
+        "played": 11,
+        "won": 5
+      },
+      "England": {
+        "played": 12,
+        "won": 4
+      }
+    }
+  },
+  "market_reference": {
+    "source": "SportRadar win probabilities, retrieved 2026-07-13",
+    "FRA-ESP": {
+      "France": 0.409,
+      "Draw": 0.293,
+      "Spain": 0.298
+    },
+    "ENG-ARG": {
+      "England": 0.369,
+      "Draw": 0.315,
+      "Argentina": 0.316
+    }
+  }
+}

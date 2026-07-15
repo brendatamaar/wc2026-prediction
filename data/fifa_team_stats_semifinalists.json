@@ -1,0 +1,378 @@
+{
+  "_metadata": {
+    "updated": "2026-07-13",
+    "notes": [
+      "Save Rate = Saves / (Saves + Goals Conceded), both FIFA-sourced.",
+      "xG Against summed from community per-match xG (Sofascore-sourced); includes extra-time periods.",
+      "Defense+GK Overperformance (xGA - GA) measures defense and keeper JOINTLY; it is NOT PSxG-based goals prevented, which is unavailable for WC 2026.",
+      "Per-90 player rates use FIFA actual minutes (incl. stoppage); per-90 team rates use nominal 90/120 minutes.",
+      "Shootout history from martj42/international_results shootouts.csv, all-time.",
+      "Starting GKs were ever-present, so team GA/CS/xGA are attributed to them directly."
+    ],
+    "fifa_glossary": {
+      "Goals": "Goals refer to the total number of occasions a team or player has successfully placed the ball into the opponent\u2019s net. This metric is used to determine the match outcome.",
+      "Assists": "A player who, regardless of intention, last touches the ball prior to a goal being scored by a team-mate. An assist will be awarded for an intended distribution action regardless of an opposition touch, as long as the intended distribution action arives at the intended destination. A player who, regardless of intention, last touches the ball prior to a goal being scored by a team-mate. An assist will be awarded for an intended distribution action regardless of an opposition touch, as long as the intended distribution action arives at the intended destination.",
+      "Minutes Played": "Minutes played is the total duration in minutes that a team or player has actively participated in a match, this is from the kick-off at the start of the game or when they are substitued on, to the moment they are substituted off, sent off, or the match ends.",
+      "Attempts On Target": "Attempts at Goal on Target are a subset of total attempts that end within the goal frame, including shots that result in goals or require a save from the goalkeeper to prevent a goal.",
+      "Attempts At Goal": "Attempts at goal represent the total number of shots (both on target and off target) taken by a team or player, including those that are blocked by defenders or saved by the goalkeeper.",
+      "Attempt At Goal On Target Acc (%)": "The percentage of total attempts that are on target.",
+      "Attempt At Goal Conv. Rate (%)": "The rate at which a player's total attempts at goal result in goals.",
+      "Attempt Ending Sequences": "The total number of individual possessions or team sequences that end with an attempt at goal, highlighting the role individuals play in attacking possessions.",
+      "xG": "A statistical model estimating the likelihood of a given attempt at goal resulting in a goal, based on factors like attempt location, type, assist type, and defensive pressure.",
+      "xG Efficiency (%)": "A measure of finishing efficiency, calculated as Goals divided by Expected Goals (XG), indicating how well a team converts chances relative to the quality of those chances.",
+      "Corners": "Corners are a type of set play awarded to an attacking team when the ball fully crosses the goal line, outside the goalposts, after being last touched by a defending player.",
+      "Own Goals": "Own Goals occur when a player inadvertently directs the ball into their own team's net, resulting in a goal being awarded to the opposing team. Own Goals occur when a player inadvertently directs the ball into their own team's net, resulting in a goal being awarded to the opposing team.",
+      "Passes": "Passes refer to the deliberate transfer of the ball from one player to another on the same team.",
+      "Passing Accuracy": "Pass Completion Rate is the percentage of successfully completed passes out of the total attempted passes, indicating the accuracy of a player or team's passing.",
+      "Crosses": "Crosses are specific types of distributions delivered from wide areas of the pitch targetting the opponent\u2019s penalty area, typically intended to create scoring opportunities.",
+      "Crossing Accuracy": "Crossing Accuracy is the percentage of successfully completed crosses (those reaching the intended teammate) out of the total attempted crosses.",
+      "Defensive Linebreaks Attempted": "The number of attempted distributions or actions that aim to penetrate the opposition\u2019s defensive line, typically intending to disrupt their team shape or create goal-scoring chances.",
+      "Defensive Linebreaks Acc (%)": "The completion rate of attempted linebreaks against the defensive line.",
+      "Switches of Play Attempted": "The number of long distributions aimed at transferring the ball from one side of the field to the other, often used to exploit space. The ball must bypass two vertical pitch channels.",
+      "Switches of Play Acc (%)": "The percentage of successful switches of play.",
+      "Defensive Pressures Applied": "The total number of pressing actions applied by a player or team in an attempt to challenge for the ball ball carrier and disrupt the opponents possession.",
+      "Defensive Pressures Directly Applied": "Defensive pressures that occur directly against the opponent in possession of the ball, aiming to provoke errors or turnovers by physically challenging for the ball.",
+      "Fouls Against": "The number of fouls a player or team commits against the opposition.",
+      "Fouls For": "The number of fouls a player or team wins against the opposition.",
+      "Yellow Cards": "Official cautions given by the referee for misconduct, recorded and tracked for disciplinary purposes.",
+      "Red Cards": "Direct dismissals given for serious offences, resulting in a player being sent off and banned from further participation in the match.",
+      "Indirect Red Cards": "Dismissals resulting from the accumulation of two yellow cards in the same match.",
+      "Offsides": "Instances where a player is penalised for being in an offside position when involved in active play at the moment the ball is played to them.",
+      "Clean Sheets": "Matches in which a team does not concede any goals, typically used to evaluate defensive and goalkeeper performance.",
+      "Goals Conceded": "Goals Conceded indicate the total number of goals a team has allowed their opponent to score.",
+      "Goalkeeper Goal Preventions": "The total number of successful goalkeeping actions that prevent a goal from being scored, including any attempt at goal stopped or deflected by the goalkeeper using any part of the body within the rules.",
+      "Goalkeeper Actions Inside the Penalty Area": "All defensive interventions made by the goalkeeper within their own penalty area, including saves, punches, and claims.",
+      "Goalkeeper Actions Outside the Penalty Area": "All defensive interventions made by the goalkeeper outside their penalty area, often involving tackles or clearances.",
+      "Offers To Receive": "When a player has actively signalled, changed body shape or made a clear movement to receive the ball from a teammate.",
+      "Offers In Behind": "When a player has actively signalled, changed body shape or made a clear movement to receive the ball in behind the oppositions defensive line.",
+      "Offers In Between": "When a player has actively signalled, changed body shape or made a clear movement to receive the ball in between the oppositions team shape or units.",
+      "Offers In Front": "When a player has actively signalled, changed body shape or made a clear movement to receive the ball in front of the oppositions team shape.",
+      "Offers Inside Team Shape": "When a player has actively signalled, changed body shape or made a clear movement to receive the ball inside the opposition team shape.",
+      "Offers Outside Team Shape": "When a player has actively signalled, changed body shape or made a clear movement to receive the ball outside the opposition team shape.",
+      "Receptions In Behind": "Successful receptions of the ball beyond the oppositions last defensive line, indicating threat creation.",
+      "Receptions Between Midfield And Defensive Line": "Receptions of the ball in the space between the oppositions midfield and defensive line, facilitating vertical progression of ther ball towards the goal.",
+      "Receptions Under Pressure": "Instances where a player receives the ball while being actively pressed or challenged by an opponent.",
+      "Player Involvements": "The total number of distinct touches or participations a player has during a match, reflecting involvement in play.",
+      "Average Speed (km/h)": "The average running speed of a player throughout the match, typically measured in km/h.",
+      "High Speed Running": "High-intensity runs made by a player that exceed a defined speed threshold, used to measure physical exertion.",
+      "Sprints": "Explosive high-speed movements, generally measured above a set sprint threshold.",
+      "Top Speed (km/h)": "The highest velocity reached by a player during the match. For a Player or Team collectively.",
+      "Total Distance (km)": "The cumulative distance a player covers during a match, recorded in meters or kilometers, across all speeds and intensities. For a Player or Team collectively."
+    },
+    "glossary_interpretation_notes": [
+      "FIFA 'Goalkeeper Goal Preventions' is a count of saving actions, NOT PSxG-minus-conceded; the PSxG gap noted in this dataset's caveats remains.",
+      "'Fouls Against' = fouls committed by the team/player; 'Fouls For' = fouls won. Reverse of casual reading.",
+      "FIFA assists: last touch regardless of intention, awarded through opposition deflections if the intended pass reaches its target \u2014 broader than Opta-style assists.",
+      "Switches of Play require the ball to bypass two vertical pitch channels.",
+      "High Speed Running / Sprints thresholds are not numerically specified in FIFA's glossary."
+    ]
+  },
+  "England": {
+    "attack": {
+      "Goals": 13,
+      "Assists": 10,
+      "Attempts At Goal": 94,
+      "Attempts On Target": 39,
+      "Off-Target Attempts": 34,
+      "Attempts At Goal Conv. Rate (%)": 14,
+      "Attempts Inside the Penalty Area": 71,
+      "Attempts Outside the Penalty Area": 23,
+      "Headed Attempts at Goal": 24,
+      "xG": 12.23,
+      "xG Efficiency": "1.06x",
+      "Corners": 35,
+      "Possession Control (%)": 52
+    },
+    "distribution": {
+      "Passes": 3126,
+      "Passing Accuracy (%)": 90,
+      "Crosses": 147,
+      "Crossing Accuracy (%)": 28,
+      "Defensive Linebreaks Attempted": 162,
+      "Defensive Linebreaks Acc (%)": 65,
+      "Switches of Play Attempted": 41,
+      "Switches of Play Acc (%)": 78
+    },
+    "defending": {
+      "Own Goals": 0,
+      "Goals Conceded": 6,
+      "Forced Turnovers": 210,
+      "Ball Recovery Time (s)": 88.8,
+      "Defensive Pressures Applied": 1388,
+      "Defensive Pressures Directly Applied": 254
+    },
+    "discipline": {
+      "Fouls Against": 62,
+      "Fouls For": 87,
+      "Yellow Cards": 7,
+      "Red Cards": 1,
+      "Indirect Red Cards": 0,
+      "Offsides": 11
+    },
+    "goalkeeping": {
+      "Clean Sheets": 2,
+      "Goals Conceded": 6,
+      "Goalkeeper Saves": 14,
+      "Goalkeeper Actions Inside the Penalty Area": 116,
+      "Goalkeeper Actions Outside the Penalty Area": 94
+    },
+    "movement": {
+      "Offers To Receive": 2566,
+      "Offers In Behind": 633,
+      "Offers In Between": 876,
+      "Offers In Front": 1057,
+      "Offers Inside Team Shape": 1432,
+      "Offers Outside Team Shape": 1134,
+      "Receptions In Behind": 102,
+      "Receptions Between Midfield And Defensive Line": 566,
+      "Receptions Under Pressure": 1076
+    },
+    "physical": {
+      "Average Speed (km/h)": 5.96,
+      "High Speed Running": 7510,
+      "Sprints": 2711,
+      "Total Distance (m)": 703498.87
+    },
+    "goalkeeping_derived": {
+      "Save Rate (%)": 70.0,
+      "xG Against (sum of per-match)": 6.63,
+      "Defense+GK Overperformance (xGA - GA)": 0.63,
+      "Goals Conceded per 90 (nominal)": 0.95,
+      "Nominal Minutes Played": 570,
+      "Shootouts All-Time (Played)": 12,
+      "Shootouts All-Time (Won)": 4,
+      "Shootout Win Rate All-Time (%)": 33.3
+    }
+  },
+  "Spain": {
+    "attack": {
+      "Goals": 11,
+      "Assists": 8,
+      "Attempts At Goal": 110,
+      "Attempts On Target": 40,
+      "Off-Target Attempts": 47,
+      "Attempts At Goal Conv. Rate (%)": 10,
+      "Attempts Inside the Penalty Area": 66,
+      "Attempts Outside the Penalty Area": 44,
+      "Headed Attempts at Goal": 16,
+      "xG": 12.75,
+      "xG Efficiency": "0.86x",
+      "Corners": 44,
+      "Possession Control (%)": 60
+    },
+    "distribution": {
+      "Passes": 4075,
+      "Passing Accuracy (%)": 91,
+      "Crosses": 146,
+      "Crossing Accuracy (%)": 21,
+      "Defensive Linebreaks Attempted": 156,
+      "Defensive Linebreaks Acc (%)": 67,
+      "Switches of Play Attempted": 38,
+      "Switches of Play Acc (%)": 97
+    },
+    "defending": {
+      "Own Goals": 0,
+      "Goals Conceded": 1,
+      "Forced Turnovers": 289,
+      "Ball Recovery Time (s)": 69.44,
+      "Defensive Pressures Applied": 1332,
+      "Defensive Pressures Directly Applied": 199
+    },
+    "discipline": {
+      "Fouls Against": 68,
+      "Fouls For": 55,
+      "Yellow Cards": 5,
+      "Red Cards": 0,
+      "Indirect Red Cards": 0,
+      "Offsides": 12
+    },
+    "goalkeeping": {
+      "Clean Sheets": 5,
+      "Goals Conceded": 1,
+      "Goalkeeper Saves": 10,
+      "Goalkeeper Actions Inside the Penalty Area": 85,
+      "Goalkeeper Actions Outside the Penalty Area": 65
+    },
+    "movement": {
+      "Offers To Receive": 2993,
+      "Offers In Behind": 863,
+      "Offers In Between": 1063,
+      "Offers In Front": 1067,
+      "Offers Inside Team Shape": 1748,
+      "Offers Outside Team Shape": 1245,
+      "Receptions In Behind": 99,
+      "Receptions Between Midfield And Defensive Line": 904,
+      "Receptions Under Pressure": 1351
+    },
+    "physical": {
+      "Average Speed (km/h)": 6.08,
+      "High Speed Running": 7541,
+      "Sprints": 2633,
+      "Total Distance (m)": 684540.12
+    },
+    "goalkeeping_derived": {
+      "Save Rate (%)": 90.9,
+      "xG Against (sum of per-match)": 2.7,
+      "Defense+GK Overperformance (xGA - GA)": 1.7,
+      "Goals Conceded per 90 (nominal)": 0.17,
+      "Nominal Minutes Played": 540,
+      "Shootouts All-Time (Played)": 14,
+      "Shootouts All-Time (Won)": 7,
+      "Shootout Win Rate All-Time (%)": 50.0
+    }
+  },
+  "Argentina": {
+    "attack": {
+      "Goals": 17,
+      "Assists": 10,
+      "Attempts At Goal": 98,
+      "Attempts On Target": 41,
+      "Off-Target Attempts": 40,
+      "Attempts At Goal Conv. Rate (%)": 17,
+      "Attempts Inside the Penalty Area": 58,
+      "Attempts Outside the Penalty Area": 40,
+      "Headed Attempts at Goal": 18,
+      "xG": 13.9,
+      "xG Efficiency": "1.22x",
+      "Corners": 31,
+      "Possession Control (%)": 55
+    },
+    "distribution": {
+      "Passes": 4162,
+      "Passing Accuracy (%)": 91,
+      "Crosses": 82,
+      "Crossing Accuracy (%)": 34,
+      "Defensive Linebreaks Attempted": 108,
+      "Defensive Linebreaks Acc (%)": 60,
+      "Switches of Play Attempted": 28,
+      "Switches of Play Acc (%)": 93
+    },
+    "defending": {
+      "Own Goals": 0,
+      "Goals Conceded": 6,
+      "Forced Turnovers": 258,
+      "Ball Recovery Time (s)": 92.96,
+      "Defensive Pressures Applied": 1421,
+      "Defensive Pressures Directly Applied": 253
+    },
+    "discipline": {
+      "Fouls Against": 73,
+      "Fouls For": 68,
+      "Yellow Cards": 6,
+      "Red Cards": 0,
+      "Indirect Red Cards": 0,
+      "Offsides": 18
+    },
+    "goalkeeping": {
+      "Clean Sheets": 2,
+      "Goals Conceded": 6,
+      "Goalkeeper Saves": 8,
+      "Goalkeeper Actions Inside the Penalty Area": 76,
+      "Goalkeeper Actions Outside the Penalty Area": 64
+    },
+    "movement": {
+      "Offers To Receive": 2541,
+      "Offers In Behind": 669,
+      "Offers In Between": 919,
+      "Offers In Front": 953,
+      "Offers Inside Team Shape": 1375,
+      "Offers Outside Team Shape": 1166,
+      "Receptions In Behind": 64,
+      "Receptions Between Midfield And Defensive Line": 691,
+      "Receptions Under Pressure": 1315
+    },
+    "physical": {
+      "Average Speed (km/h)": 5.61,
+      "High Speed Running": 7039,
+      "Sprints": 2435,
+      "Total Distance (m)": 706450.8
+    },
+    "goalkeeping_derived": {
+      "Save Rate (%)": 57.1,
+      "xG Against (sum of per-match)": 4.26,
+      "Defense+GK Overperformance (xGA - GA)": -1.74,
+      "Goals Conceded per 90 (nominal)": 0.9,
+      "Nominal Minutes Played": 600,
+      "Shootouts All-Time (Played)": 23,
+      "Shootouts All-Time (Won)": 15,
+      "Shootout Win Rate All-Time (%)": 65.2
+    }
+  },
+  "France": {
+    "attack": {
+      "Goals": 16,
+      "Assists": 14,
+      "Attempts At Goal": 110,
+      "Attempts On Target": 47,
+      "Off-Target Attempts": 45,
+      "Attempts At Goal Conv. Rate (%)": 15,
+      "Attempts Inside the Penalty Area": 61,
+      "Attempts Outside the Penalty Area": 49,
+      "Headed Attempts at Goal": 10,
+      "xG": 13.31,
+      "xG Efficiency": "1.2x",
+      "Corners": 41,
+      "Possession Control (%)": 53
+    },
+    "distribution": {
+      "Passes": 3369,
+      "Passing Accuracy (%)": 90,
+      "Crosses": 99,
+      "Crossing Accuracy (%)": 16,
+      "Defensive Linebreaks Attempted": 132,
+      "Defensive Linebreaks Acc (%)": 67,
+      "Switches of Play Attempted": 31,
+      "Switches of Play Acc (%)": 97
+    },
+    "defending": {
+      "Own Goals": 0,
+      "Goals Conceded": 2,
+      "Forced Turnovers": 249,
+      "Ball Recovery Time (s)": 87.86,
+      "Defensive Pressures Applied": 1339,
+      "Defensive Pressures Directly Applied": 221
+    },
+    "discipline": {
+      "Fouls Against": 59,
+      "Fouls For": 54,
+      "Yellow Cards": 4,
+      "Red Cards": 0,
+      "Indirect Red Cards": 0,
+      "Offsides": 7
+    },
+    "goalkeeping": {
+      "Clean Sheets": 4,
+      "Goals Conceded": 2,
+      "Goalkeeper Saves": 11,
+      "Goalkeeper Actions Inside the Penalty Area": 66,
+      "Goalkeeper Actions Outside the Penalty Area": 53
+    },
+    "movement": {
+      "Offers To Receive": 2020,
+      "Offers In Behind": 594,
+      "Offers In Between": 651,
+      "Offers In Front": 775,
+      "Offers Inside Team Shape": 1107,
+      "Offers Outside Team Shape": 913,
+      "Receptions In Behind": 90,
+      "Receptions Between Midfield And Defensive Line": 675,
+      "Receptions Under Pressure": 1096
+    },
+    "physical": {
+      "Average Speed (km/h)": 5.95,
+      "High Speed Running": 6735,
+      "Sprints": 2377,
+      "Total Distance (m)": 658094.66
+    },
+    "goalkeeping_derived": {
+      "Save Rate (%)": 84.6,
+      "xG Against (sum of per-match)": 3.9,
+      "Defense+GK Overperformance (xGA - GA)": 1.9,
+      "Goals Conceded per 90 (nominal)": 0.33,
+      "Nominal Minutes Played": 540,
+      "Shootouts All-Time (Played)": 11,
+      "Shootouts All-Time (Won)": 5,
+      "Shootout Win Rate All-Time (%)": 45.5
+    }
+  }
+}
