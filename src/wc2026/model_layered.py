@@ -235,7 +235,10 @@ def compute_availability_adjustment(
     raise ValueError(f"unrecognized position {position!r} for {key!r}")
 
 
-def _is_out_for_fixture(entry: dict, team: str, opponent: str) -> bool:
+def is_out_for_fixture(entry: dict, team: str, opponent: str) -> bool:
+    """True if this availability.json suspension entry rules a ``team`` player
+    out of the fixture against ``opponent``. Shared with the scorer layer
+    (scorers.py) so both exclude exactly the same players."""
     if entry["team"] != team:
         return False
     return any(opponent in out for out in entry["out_for"])
@@ -258,7 +261,7 @@ def apply_layer3(
 
     for entry in availability.get("suspensions", []):
         for team, opponent in ((home_team, away_team), (away_team, home_team)):
-            if not _is_out_for_fixture(entry, team, opponent):
+            if not is_out_for_fixture(entry, team, opponent):
                 continue
             adj = compute_availability_adjustment(
                 team,

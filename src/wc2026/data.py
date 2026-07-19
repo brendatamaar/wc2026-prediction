@@ -75,11 +75,12 @@ def _require_columns(df: pd.DataFrame, expected: list[str], name: str) -> None:
 def load_wc2026_matches(path: str | Path) -> pd.DataFrame:
     """Load ``wc2026_matches.csv`` (section 2.1) and validate it.
 
-    Checks (fail loudly): exactly 100 Played + 2 Scheduled rows; every Played
-    row has both xG values; Played nominal_minutes in {90, 120}. Scheduled
-    rows are fixtures and have blank scores/xG/minutes by design. Adds an
-    ``exposure`` column = nominal_minutes / 90 (used everywhere as Poisson
-    exposure; an AET match counts 4/3).
+    Checks (fail loudly): exactly 102 Played + 2 Scheduled rows (post-semifinal:
+    third place and final remain Scheduled); every Played row has both xG
+    values; Played nominal_minutes in {90, 120}. Scheduled rows are fixtures
+    and have blank scores/xG/minutes by design. Adds an ``exposure`` column =
+    nominal_minutes / 90 (used everywhere as Poisson exposure; an AET match
+    counts 4/3).
     """
     df = pd.read_csv(path)
     _require_columns(df, WC2026_COLUMNS, "wc2026_matches")
@@ -88,9 +89,9 @@ def load_wc2026_matches(path: str | Path) -> pd.DataFrame:
 
     played = df[df["status"] == "Played"]
     scheduled = df[df["status"] == "Scheduled"]
-    if len(played) != 100 or len(scheduled) != 2:
+    if len(played) != 102 or len(scheduled) != 2:
         raise DataValidationError(
-            f"wc2026_matches: expected exactly 100 Played + 2 Scheduled rows, "
+            f"wc2026_matches: expected exactly 102 Played + 2 Scheduled rows, "
             f"got {len(played)} Played + {len(scheduled)} Scheduled "
             f"(total {len(df)})"
         )
@@ -117,9 +118,9 @@ def load_historical_results(path: str | Path) -> pd.DataFrame:
     """Load ``historical_results_2010plus.csv`` (section 2.2) and validate it.
 
     Checks (fail loudly): martj42 schema columns present; no missing scores or
-    dates; the file contains exactly 100 WC2026 rows (tournament ==
-    "FIFA World Cup" in 2026) and each semifinalist appears in exactly 6 of
-    them. ``neutral`` ends up as bool -- pandas' CSV parser already infers
+    dates; the file contains exactly 102 WC2026 rows (tournament ==
+    "FIFA World Cup" in 2026, post-semifinal) and each semifinalist appears in
+    exactly 7 of them. ``neutral`` ends up as bool -- pandas' CSV parser already infers
     "TRUE"/"FALSE" text as native bool, so this only does string parsing if
     a future data refresh ever lands as plain strings instead. The
     extra-time exposure join against wc2026_matches is provided separately by
@@ -146,16 +147,16 @@ def load_historical_results(path: str | Path) -> pd.DataFrame:
     df["date"] = pd.to_datetime(df["date"], format="%Y-%m-%d")
 
     wc2026 = df[(df["tournament"] == "FIFA World Cup") & (df["date"].dt.year == 2026)]
-    if len(wc2026) != 100:
+    if len(wc2026) != 102:
         raise DataValidationError(
-            f"historical_results: expected exactly 100 WC2026 rows, got {len(wc2026)}"
+            f"historical_results: expected exactly 102 WC2026 rows, got {len(wc2026)}"
         )
     for team in SEMIFINALISTS:
         n = int(((wc2026["home_team"] == team) | (wc2026["away_team"] == team)).sum())
-        if n != 6:
+        if n != 7:
             raise DataValidationError(
                 f"historical_results: semifinalist {team} appears in {n} WC2026 "
-                f"rows, expected exactly 6"
+                f"rows, expected exactly 7"
             )
 
     return df
@@ -243,6 +244,48 @@ def load_fifa_player_stats(path: str | Path) -> dict:
     """
     raw = json.loads(Path(path).read_text(encoding="utf-8"))
     return {key: entry for key, entry in raw.items() if key != "_metadata"}
+
+
+#: Goal-event ``type`` values :func:`load_semifinal_goal_events` credits to
+#: the scorer's production. Anything else (e.g. a future ``own_goal``) is
+#: unexpected data and fails loudly rather than silently mis-crediting.
+CREDITED_GOAL_TYPES: frozenset[str | None] = frozenset({None, "penalty"})
+
+
+def load_semifinal_goal_events(path: str | Path, fifa_player_stats: dict) -> dict[str, int]:
+    """Per-player semifinal goal counts, keyed ``"Team:Player"`` like the
+    FIFA player-stats file.
+
+    The FIFA-schema player file (section 2.3) predates the semifinals
+    (``_metadata.updated`` 2026-07-13), so the supplementary Sofascore/ESPN
+    file in ``semifinal_data/`` is the only per-player record of semifinal
+    scoring. Only its ``goals`` events are consumed -- scorer attribution is
+    reliable there, while per-player semifinal xG/minutes exist in no
+    source. Fail-loud checks: every scorer must resolve to an existing
+    ``"Team:Player"`` key of ``fifa_player_stats`` (Sofascore vs FIFA name
+    drift would otherwise silently drop a goal), and only
+    :data:`CREDITED_GOAL_TYPES` are accepted.
+    """
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    counts: dict[str, int] = {}
+    for match_key, match in raw.items():
+        if match_key == "_metadata":
+            continue
+        for event in match["goals"]:
+            goal_type = event.get("type")
+            if goal_type not in CREDITED_GOAL_TYPES:
+                raise DataValidationError(
+                    f"semifinal goal events: unhandled goal type {goal_type!r} "
+                    f"in {match_key} ({event['team']}: {event['player']})"
+                )
+            key = f"{event['team']}:{event['player']}"
+            if key not in fifa_player_stats:
+                raise DataValidationError(
+                    f"semifinal goal events: scorer {key!r} in {match_key} has no "
+                    f"matching entry in the FIFA player-stats file"
+                )
+            counts[key] = counts.get(key, 0) + 1
+    return counts
 
 
 def join_exposure(

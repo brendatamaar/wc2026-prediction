@@ -81,8 +81,13 @@
       }
     }
   },
+  "scorers": {
+    "xg_blend_nu": 0.65,
+    "top_n_shown": 5,
+    "use_semifinal_goal_events": false
+  },
   "market_reference": {
-    "source": "SportRadar win probabilities, retrieved 2026-07-13",
+    "source": "SportRadar win probabilities, retrieved 2026-07-13; ESP-ARG from FanDuel 90-minute moneyline (Spain +125, Draw +200, Argentina +260), retrieved 2026-07-18, devigged",
     "FRA-ESP": {
       "France": 0.409,
       "Draw": 0.293,
@@ -92,6 +97,11 @@
       "England": 0.369,
       "Draw": 0.315,
       "Argentina": 0.316
+    },
+    "ESP-ARG": {
+      "Spain": 0.421,
+      "Draw": 0.316,
+      "Argentina": 0.263
     }
   }
 }

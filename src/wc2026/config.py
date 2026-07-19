@@ -66,6 +66,16 @@ class Pure2026V2Config:
 
 
 @dataclass(frozen=True)
+class ScorersConfig:
+    xg_blend_nu: float  # weight on xG (vs goals) in the production blend
+    top_n_shown: int  # scorer rows printed per team (JSON dumps carry all)
+    #: Top up the goals component with the per-match semifinal goal events
+    #: (semifinal_data/, data.load_semifinal_goal_events). Off = shares come
+    #: from the aggregate FIFA player file alone (its vintage: through QF).
+    use_semifinal_goal_events: bool
+
+
+@dataclass(frozen=True)
 class ShootoutRecord:
     played: int
     won: int
@@ -96,6 +106,7 @@ class ModelConfig:
     pure_2026: Pure2026Config
     pure_2026_v2: Pure2026V2Config
     output: OutputConfig
+    scorers: ScorersConfig
     market_reference: MarketReference
 
 
@@ -152,6 +163,13 @@ def load_config(path: str | Path) -> ModelConfig:
         },
     )
 
+    sco = raw["scorers"]
+    scorers = ScorersConfig(
+        xg_blend_nu=sco["xg_blend_nu"],
+        top_n_shown=sco["top_n_shown"],
+        use_semifinal_goal_events=sco["use_semifinal_goal_events"],
+    )
+
     market_raw = raw["market_reference"]
     market = MarketReference(
         source=market_raw["source"],
@@ -163,5 +181,6 @@ def load_config(path: str | Path) -> ModelConfig:
         pure_2026=pure_2026,
         pure_2026_v2=pure_2026_v2,
         output=output,
+        scorers=scorers,
         market_reference=market,
     )

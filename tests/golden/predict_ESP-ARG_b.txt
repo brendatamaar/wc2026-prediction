@@ -1,0 +1,34 @@
+Fitted strengths [B/pure-xg] on 102 WC2026 matches, ridge α=1 (SEs: exact Hessian of the penalized objective):
+  team                     att             def
+  Spain         +0.555 ± 0.287  +0.749 ± 0.399
+  Argentina     +0.369 ± 0.284  +0.460 ± 0.372
+
+Layer 3 (availability): no suspensions apply to this fixture.
+
+==========================================
+  Spain  vs  Argentina       [Final] [model: B/pure-xg]
+==========================================
+  P(Spain win):     48.3%
+  P(Draw):          28.5%
+  P(Argentina win): 23.2%
+
+  Most likely scores (top 8):   Most likely scorer (top 5/team)
+    1-0  →  15.6%               Spain                share  E[goals]  P(anytime)
+    1-1  →  12.7%               -------------------  -----  --------  ----------
+    0-0  →  11.9%               Mikel Oyarzabal      34.0%  0.45      36.0%
+    2-0  →  10.2%               Mikel Merino         13.5%  0.18      16.2%
+    0-1  →  9.7%                Lamine Yamal         12.6%  0.16      15.2%
+    2-1  →  8.4%                Pedro Porro          9.9%   0.13      12.1%
+    1-2  →  5.2%                Ferran Torres        8.6%   0.11      10.7%
+    3-0  →  4.5%                Argentina            share  E[goals]  P(anytime)
+                                -------------------  -----  --------  ----------
+                                Lionel Messi         44.4%  0.36      30.4%
+                                Lautaro Martinez     14.7%  0.12      11.3%
+                                Enzo Fernandez       8.7%   0.07      6.8%
+                                Alexis Mac Allister  7.7%   0.06      6.1%
+                                Julian Alvarez       6.7%   0.05      5.3%
+
+  Extra Time at λ×0.33; Penalties p(Spain)=0.43
+  P(Spain win title): 63.2%
+  Assumptions: ridge=1, target=xg, WC2026-only (102 matches), no τ, no Layer 2 form multiplier, Layer 3 availability applied
+==========================================

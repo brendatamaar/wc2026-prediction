@@ -5,6 +5,7 @@ need: the team-name alias map, ``validate_team_coverage``, and
 ``join_exposure``.
 """
 
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -15,7 +16,9 @@ from wc2026.data import (
     DataValidationError,
     join_exposure,
     load_confederations,
+    load_fifa_player_stats,
     load_historical_results,
+    load_semifinal_goal_events,
     load_wc2026_matches,
     to_historical_name,
     validate_confederation_coverage,
@@ -27,8 +30,8 @@ from wc2026.data import (
 
 def test_wc2026_real_file_loads(data_dir: Path) -> None:
     df = load_wc2026_matches(data_dir / "wc2026_matches.csv")
-    assert len(df) == 102
-    assert (df["status"] == "Played").sum() == 100
+    assert len(df) == 104
+    assert (df["status"] == "Played").sum() == 102
     assert (df["status"] == "Scheduled").sum() == 2
     played = df[df["status"] == "Played"]
     # AET matches carry exposure 4/3, regular matches exactly 1.
@@ -47,7 +50,7 @@ def test_wc2026_rejects_wrong_status_counts(data_dir: Path, tmp_path: Path) -> N
     def mutate(df: pd.DataFrame) -> None:
         df.loc[df["match_id"] == 100, "status"] = "Scheduled"
 
-    with pytest.raises(DataValidationError, match="100 Played"):
+    with pytest.raises(DataValidationError, match="102 Played"):
         load_wc2026_matches(_tamper_wc2026(data_dir, tmp_path, mutate))
 
 
@@ -80,10 +83,10 @@ def test_wc2026_rejects_missing_column(data_dir: Path, tmp_path: Path) -> None:
 
 def test_historical_real_file_loads(data_dir: Path) -> None:
     df = load_historical_results(data_dir / "historical_results_2010plus.csv")
-    assert len(df) == 15_917
+    assert len(df) == 15_919
     assert df["neutral"].dtype == bool
     wc2026 = df[(df["tournament"] == "FIFA World Cup") & (df["date"].dt.year == 2026)]
-    assert len(wc2026) == 100
+    assert len(wc2026) == 102
 
 
 def _tamper_historical(data_dir: Path, tmp_path: Path, mutate) -> Path:
@@ -120,7 +123,7 @@ def test_historical_rejects_dropped_wc2026_row(data_dir: Path, tmp_path: Path) -
         ].index[:1]
         return df.drop(index=drop)
 
-    with pytest.raises(DataValidationError, match="100 WC2026"):
+    with pytest.raises(DataValidationError, match="102 WC2026"):
         load_historical_results(_tamper_historical(data_dir, tmp_path, mutate))
 
 
@@ -208,12 +211,12 @@ def test_validate_team_coverage_rejects_sparse_team(
 # --- join_exposure -----------------------------------------------------------
 
 
-def test_join_exposure_joins_all_100_wc2026_rows(data_dir: Path) -> None:
+def test_join_exposure_joins_all_102_wc2026_rows(data_dir: Path) -> None:
     wc2026 = load_wc2026_matches(data_dir / "wc2026_matches.csv")
     historical = load_historical_results(data_dir / "historical_results_2010plus.csv")
 
     joined, n_joined = join_exposure(historical, wc2026)
-    assert n_joined == 100
+    assert n_joined == 102
 
     # match_id 100 (Argentina vs Switzerland, AET, 120') must carry exposure 4/3.
     # (Argentina also played Switzerland at WC2014 -- also AET -- so scope to 2026.)
@@ -241,7 +244,7 @@ def test_join_exposure_joins_host_nation_swapped_order_rows(data_dir: Path) -> N
     historical = load_historical_results(data_dir / "historical_results_2010plus.csv")
 
     joined, n_joined = join_exposure(historical, wc2026)
-    assert n_joined == 100
+    assert n_joined == 102
 
     host_games = [
         ("Mexico", "Czech Republic", "2026-06-24"),
@@ -313,3 +316,57 @@ def test_join_exposure_rejects_ambiguous_match(data_dir: Path, tmp_path: Path) -
 
     with pytest.raises(DataValidationError, match="ambiguous"):
         join_exposure(duplicate, wc2026)
+
+
+# --- load_semifinal_goal_events ---------------------------------------------
+
+
+def test_semifinal_goal_events_real_file(data_dir: Path) -> None:
+    players = load_fifa_player_stats(data_dir / "fifa_player_stats_semifinalists.json")
+    counts = load_semifinal_goal_events(
+        data_dir.parent / "semifinal_data" / "semifinal_player_stats_update.json", players
+    )
+    assert counts == {
+        "Spain:Mikel Oyarzabal": 1,
+        "Spain:Pedro Porro": 1,
+        "England:Anthony Gordon": 1,
+        "Argentina:Enzo Fernandez": 1,
+        "Argentina:Lautaro Martinez": 1,
+    }
+
+
+def _write_events(tmp_path: Path, events: list[dict]) -> Path:
+    path = tmp_path / "events.json"
+    path.write_text(
+        json.dumps({"_metadata": {}, "X-Y_2026-07-14": {"goals": events}}),
+        encoding="utf-8",
+    )
+    return path
+
+
+def test_semifinal_goal_events_rejects_unknown_scorer(tmp_path: Path) -> None:
+    players = {"Spain:Pedro Porro": {"team": "Spain", "name": "Pedro Porro", "stats": {}}}
+    path = _write_events(tmp_path, [{"player": "Pedro Poro", "team": "Spain"}])
+    with pytest.raises(DataValidationError, match="Pedro Poro"):
+        load_semifinal_goal_events(path, players)
+
+
+def test_semifinal_goal_events_rejects_unhandled_goal_type(tmp_path: Path) -> None:
+    players = {"Spain:Pedro Porro": {"team": "Spain", "name": "Pedro Porro", "stats": {}}}
+    path = _write_events(
+        tmp_path, [{"player": "Pedro Porro", "team": "Spain", "type": "own_goal"}]
+    )
+    with pytest.raises(DataValidationError, match="own_goal"):
+        load_semifinal_goal_events(path, players)
+
+
+def test_semifinal_goal_events_credits_penalties_and_accumulates(tmp_path: Path) -> None:
+    players = {"Spain:Pedro Porro": {"team": "Spain", "name": "Pedro Porro", "stats": {}}}
+    path = _write_events(
+        tmp_path,
+        [
+            {"player": "Pedro Porro", "team": "Spain", "type": "penalty"},
+            {"player": "Pedro Porro", "team": "Spain"},
+        ],
+    )
+    assert load_semifinal_goal_events(path, players) == {"Spain:Pedro Porro": 2}
