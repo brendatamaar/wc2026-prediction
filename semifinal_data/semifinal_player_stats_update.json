@@ -1,0 +1,253 @@
+{
+  "_metadata": {
+    "purpose": "Player-level performance from the two semifinals, Sofascore/ESPN-sourced (NOT FIFA schema \u2014 no direct overlap with original fifa_player_stats_semifinalists.json columns; treat as a supplementary source)",
+    "caveats": [
+      "Sofascore Rating is a proprietary composite (0-10), not comparable to FIFA columns.",
+      "Argentina's exact starting XI has minor ambiguity in retrieved sources (preview vs actual differ on 1-2 slots, e.g. Julian Alvarez vs Lautaro Martinez as second striker) \u2014 goal/assist/card facts below are high-confidence; full XI is not asserted where uncertain.",
+      "Full 90-minute individual box-score numbers (shots, passes, xG) were only reliably retrieved for a subset of standout players, not every starter."
+    ]
+  },
+  "FRA-ESP_2026-07-14": {
+    "goals": [
+      {
+        "player": "Mikel Oyarzabal",
+        "team": "Spain",
+        "minute": "22",
+        "type": "penalty"
+      },
+      {
+        "player": "Pedro Porro",
+        "team": "Spain",
+        "minute": "58",
+        "assist_by": "Dani Olmo"
+      }
+    ],
+    "cards": [
+      {
+        "player": "Kylian Mbappe",
+        "team": "France",
+        "card": "yellow",
+        "note": "late, on Simon challenge"
+      }
+    ],
+    "substitutions": [
+      {
+        "team": "France",
+        "off": "William Saliba",
+        "on": "Maxence Lacroix",
+        "minute": "30",
+        "reason": "injury"
+      },
+      {
+        "team": "France",
+        "off": "Adrien Rabiot",
+        "on": "Manu Kone",
+        "minute": "46"
+      },
+      {
+        "team": "France",
+        "off": "Bradley Barcola",
+        "on": "Desire Doue",
+        "minute": "57"
+      },
+      {
+        "team": "France",
+        "off": "Lucas Digne",
+        "on": "Theo Hernandez",
+        "minute": "72"
+      },
+      {
+        "team": "France",
+        "off": "Michael Olise",
+        "on": "Rayan Cherki",
+        "minute": "72"
+      },
+      {
+        "team": "Spain",
+        "off": "unclear",
+        "on": "Marcos Llorente",
+        "minute": "late, unconfirmed"
+      },
+      {
+        "team": "Spain",
+        "off": "unclear",
+        "on": "Nico Williams",
+        "minute": "late, unconfirmed"
+      }
+    ],
+    "player_of_match": "Pedro Porro",
+    "notable_individual": {
+      "Pedro Porro": {
+        "team": "Spain",
+        "sofascore_rating": 8.1,
+        "goal_xg": 0.535,
+        "goal_xgot": 0.609,
+        "passes": "23/28",
+        "clearances": 3,
+        "tackles": 2,
+        "interceptions": 1,
+        "duels_won": 4,
+        "aerials_won": 2
+      },
+      "Kylian Mbappe": {
+        "team": "France",
+        "sofascore_rating": 5.5,
+        "first_shot_minute": 67,
+        "dribbles": "1/6"
+      },
+      "Unai Simon": {
+        "team": "Spain",
+        "sofascore_rating": 7.0,
+        "saves": 3,
+        "goals_prevented": 0.07
+      },
+      "Mike Maignan": {
+        "team": "France",
+        "sofascore_rating": 5.5,
+        "saves": 0,
+        "goals_prevented": -0.43
+      },
+      "Lamine Yamal": {
+        "team": "Spain",
+        "sofascore_rating": 7.0,
+        "note": "won the penalty, had a goal ruled out for offside"
+      },
+      "William Saliba": {
+        "team": "France",
+        "note": "off injured 30'"
+      }
+    }
+  },
+  "ENG-ARG_2026-07-15": {
+    "goals": [
+      {
+        "player": "Anthony Gordon",
+        "team": "England",
+        "minute": "55",
+        "assist_by": "Morgan Rogers"
+      },
+      {
+        "player": "Enzo Fernandez",
+        "team": "Argentina",
+        "minute": "85",
+        "assist_by": "Lionel Messi",
+        "note": "shot from outside the box"
+      },
+      {
+        "player": "Lautaro Martinez",
+        "team": "Argentina",
+        "minute": "90+2",
+        "assist_by": "Lionel Messi",
+        "note": "headed finish"
+      }
+    ],
+    "cards": [
+      {
+        "player": "Elliot Anderson",
+        "team": "England",
+        "card": "yellow",
+        "minute": "37"
+      },
+      {
+        "player": "Lisandro Martinez",
+        "team": "Argentina",
+        "card": "yellow",
+        "minute": "42"
+      },
+      {
+        "player": "Rodrigo De Paul",
+        "team": "Argentina",
+        "card": "yellow",
+        "minute": "90+3",
+        "reason": "unsporting behavior"
+      }
+    ],
+    "substitutions": [
+      {
+        "team": "Argentina",
+        "on": "Rodrigo De Paul",
+        "minute": "72"
+      },
+      {
+        "team": "Argentina",
+        "on": "Gonzalo Montiel",
+        "minute": "72"
+      },
+      {
+        "team": "Argentina",
+        "on": "Nicolas Otamendi",
+        "minute": "72"
+      },
+      {
+        "team": "England",
+        "off": "Anthony Gordon",
+        "on": "Ezri Konsa",
+        "minute": "72"
+      },
+      {
+        "team": "England",
+        "off": "Declan Rice",
+        "on": "Nico O'Reilly",
+        "minute": "83"
+      },
+      {
+        "team": "England",
+        "on": "Marcus Rashford",
+        "off": "Djed Spence",
+        "minute": "90+5"
+      },
+      {
+        "team": "England",
+        "on": "Ivan Toney",
+        "minute": "late"
+      }
+    ],
+    "player_of_match": "Lionel Messi",
+    "notable_individual": {
+      "Lionel Messi": {
+        "team": "Argentina",
+        "sofascore_rating": 8.0,
+        "assists": 2,
+        "key_passes": 4,
+        "big_chances_created": 2,
+        "dribbles": "9/11",
+        "duels_won": "12/20",
+        "touches": 94,
+        "shots": 1
+      },
+      "Jude Bellingham": {
+        "team": "England",
+        "sofascore_rating": 6.2,
+        "duels_won": "6/14",
+        "defensive_contributions": 6,
+        "touches": 40
+      },
+      "Harry Kane": {
+        "team": "England",
+        "sofascore_rating": 6.0,
+        "note": "very low influence, well-marked by Romero/L.Martinez"
+      },
+      "Enzo Fernandez": {
+        "team": "Argentina",
+        "note": "match-high 104 touches, 82/84 passes completed, scored equalizer"
+      },
+      "Jordan Pickford": {
+        "team": "England",
+        "saves": 3,
+        "goals_prevented": -0.62
+      },
+      "Emiliano Martinez": {
+        "team": "Argentina",
+        "saves": 1,
+        "goals_prevented": "~neutral"
+      },
+      "Anthony Gordon": {
+        "team": "England",
+        "sofascore_rating": 7.0,
+        "minutes": 55,
+        "shots": 1,
+        "goals": 1
+      }
+    }
+  }
+}

@@ -1,6 +1,5 @@
 """Section-8 tests 6-7: Model A Layers 2-3 (DOCS.md sections 3.2-3.3)."""
 
-import json
 from pathlib import Path
 
 import pandas as pd
@@ -83,12 +82,30 @@ def test_layer2_form_factor_matches_hand_calculation() -> None:
 
 
 def test_layer3_quansah_multiplier_on_argentina_lambda(data_dir: Path) -> None:
+    """England's Jarell Quansah suspension (ENG-ARG semifinal, since played) is
+    no longer in the live availability.json, which is now scoped to the final
+    (ESP-ARG) only. Build the suspension inline so this Layer 3 unit test stays
+    pinned to a fixed case instead of tracking the tournament's current state."""
     cfg = load_config(data_dir / "model_config.json")
     fifa_player_stats = load_fifa_player_stats(
         data_dir / "fifa_player_stats_semifinalists.json"
     )
     fifa_team_stats = load_fifa_team_stats(data_dir / "fifa_team_stats_semifinalists.json")
-    availability = json.loads((data_dir / "availability.json").read_text(encoding="utf-8"))
+    availability = {
+        "suspensions": [
+            {
+                "team": "England",
+                "player": "Jarell Quansah",
+                "position": "Defender",
+                "out_for": ["Semifinal vs Argentina (2026-07-15)"],
+                "reason": (
+                    "FIFA two-match ban for serious foul play (red card, R16 vs "
+                    "Mexico, 2026-07-06, min 54). First match served in QF vs Norway."
+                ),
+                "returns": "Final, if England qualify",
+            }
+        ],
+    }
 
     mult_home, mult_away, adjustments = apply_layer3(
         "England", "Argentina", availability, fifa_player_stats, fifa_team_stats, cfg.layered

@@ -116,7 +116,7 @@ def test_predict_c2_fails_loudly_without_cv_cache(
     monkeypatch.chdir(repo_root)
     monkeypatch.setattr(cli_module, "OUTPUTS_DIR", tmp_path)
 
-    rc = main(["predict", "--match", "FRA-ESP", "--model", "c2"])
+    rc = main(["predict", "--match", "ESP-ARG", "--model", "c2"])
     assert rc == 2
     assert "run `wc2026 cv` first" in capsys.readouterr().err
 

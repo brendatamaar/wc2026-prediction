@@ -1,6 +1,7 @@
 {
   "_metadata": {
-    "updated": "2026-07-13",
+    "updated": "2026-07-16",
+    "semifinal_update_note": "Spain and Argentina cumulative totals now include their semifinal (7 matches); France and England remain at 6 (their semifinal/3rd-place stats aren't in this dataset).",
     "notes": [
       "Save Rate = Saves / (Saves + Goals Conceded), both FIFA-sourced.",
       "xG Against summed from community per-match xG (Sofascore-sourced); includes extra-time periods.",
@@ -146,17 +147,17 @@
   },
   "Spain": {
     "attack": {
-      "Goals": 11,
-      "Assists": 8,
-      "Attempts At Goal": 110,
-      "Attempts On Target": 40,
-      "Off-Target Attempts": 47,
-      "Attempts At Goal Conv. Rate (%)": 10,
-      "Attempts Inside the Penalty Area": 66,
-      "Attempts Outside the Penalty Area": 44,
+      "Goals": 13,
+      "Assists": 9,
+      "Attempts At Goal": 120,
+      "Attempts On Target": 42,
+      "Off-Target Attempts": 53,
+      "Attempts At Goal Conv. Rate (%)": 11,
+      "Attempts Inside the Penalty Area": 71,
+      "Attempts Outside the Penalty Area": 49,
       "Headed Attempts at Goal": 16,
-      "xG": 12.75,
-      "xG Efficiency": "0.86x",
+      "xG": 14.38,
+      "xG Efficiency": "0.90x",
       "Corners": 44,
       "Possession Control (%)": 60
     },
@@ -187,9 +188,9 @@
       "Offsides": 12
     },
     "goalkeeping": {
-      "Clean Sheets": 5,
+      "Clean Sheets": 6,
       "Goals Conceded": 1,
-      "Goalkeeper Saves": 10,
+      "Goalkeeper Saves": 13,
       "Goalkeeper Actions Inside the Penalty Area": 85,
       "Goalkeeper Actions Outside the Penalty Area": 65
     },
@@ -211,11 +212,11 @@
       "Total Distance (m)": 684540.12
     },
     "goalkeeping_derived": {
-      "Save Rate (%)": 90.9,
-      "xG Against (sum of per-match)": 2.7,
-      "Defense+GK Overperformance (xGA - GA)": 1.7,
-      "Goals Conceded per 90 (nominal)": 0.17,
-      "Nominal Minutes Played": 540,
+      "Save Rate (%)": 92.9,
+      "xG Against (sum of per-match)": 3.0,
+      "Defense+GK Overperformance (xGA - GA)": 2.0,
+      "Goals Conceded per 90 (nominal)": 0.14,
+      "Nominal Minutes Played": 630,
       "Shootouts All-Time (Played)": 14,
       "Shootouts All-Time (Won)": 7,
       "Shootout Win Rate All-Time (%)": 50.0
@@ -223,22 +224,22 @@
   },
   "Argentina": {
     "attack": {
-      "Goals": 17,
-      "Assists": 10,
-      "Attempts At Goal": 98,
-      "Attempts On Target": 41,
-      "Off-Target Attempts": 40,
+      "Goals": 19,
+      "Assists": 12,
+      "Attempts At Goal": 113,
+      "Attempts On Target": 46,
+      "Off-Target Attempts": 50,
       "Attempts At Goal Conv. Rate (%)": 17,
-      "Attempts Inside the Penalty Area": 58,
-      "Attempts Outside the Penalty Area": 40,
+      "Attempts Inside the Penalty Area": 65,
+      "Attempts Outside the Penalty Area": 48,
       "Headed Attempts at Goal": 18,
-      "xG": 13.9,
-      "xG Efficiency": "1.22x",
-      "Corners": 31,
+      "xG": 15.74,
+      "xG Efficiency": "1.21x",
+      "Corners": 37,
       "Possession Control (%)": 55
     },
     "distribution": {
-      "Passes": 4162,
+      "Passes": 4752,
       "Passing Accuracy (%)": 91,
       "Crosses": 82,
       "Crossing Accuracy (%)": 34,
@@ -249,24 +250,24 @@
     },
     "defending": {
       "Own Goals": 0,
-      "Goals Conceded": 6,
+      "Goals Conceded": 7,
       "Forced Turnovers": 258,
       "Ball Recovery Time (s)": 92.96,
       "Defensive Pressures Applied": 1421,
       "Defensive Pressures Directly Applied": 253
     },
     "discipline": {
-      "Fouls Against": 73,
-      "Fouls For": 68,
-      "Yellow Cards": 6,
+      "Fouls Against": 85,
+      "Fouls For": 75,
+      "Yellow Cards": 8,
       "Red Cards": 0,
       "Indirect Red Cards": 0,
       "Offsides": 18
     },
     "goalkeeping": {
       "Clean Sheets": 2,
-      "Goals Conceded": 6,
-      "Goalkeeper Saves": 8,
+      "Goals Conceded": 7,
+      "Goalkeeper Saves": 9,
       "Goalkeeper Actions Inside the Penalty Area": 76,
       "Goalkeeper Actions Outside the Penalty Area": 64
     },
@@ -288,11 +289,11 @@
       "Total Distance (m)": 706450.8
     },
     "goalkeeping_derived": {
-      "Save Rate (%)": 57.1,
-      "xG Against (sum of per-match)": 4.26,
-      "Defense+GK Overperformance (xGA - GA)": -1.74,
-      "Goals Conceded per 90 (nominal)": 0.9,
-      "Nominal Minutes Played": 600,
+      "Save Rate (%)": 56.3,
+      "xG Against (sum of per-match)": 4.79,
+      "Defense+GK Overperformance (xGA - GA)": -2.21,
+      "Goals Conceded per 90 (nominal)": 0.91,
+      "Nominal Minutes Played": 690,
       "Shootouts All-Time (Played)": 23,
       "Shootouts All-Time (Won)": 15,
       "Shootout Win Rate All-Time (%)": 65.2

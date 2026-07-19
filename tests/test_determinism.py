@@ -11,7 +11,7 @@ import pytest
 from wc2026.cli import main
 
 
-@pytest.mark.parametrize("match", ["FRA-ESP", "ENG-ARG"])
+@pytest.mark.parametrize("match", ["ESP-ARG"])
 def test_predict_twice_byte_identical(
     match: str, repo_root: Path, monkeypatch: pytest.MonkeyPatch, capsys
 ) -> None:

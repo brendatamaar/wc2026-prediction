@@ -60,7 +60,7 @@ def test_cv_fold_partitions_played_rows(data_dir: Path) -> None:
     played = matches[matches["status"] == "Played"]
 
     folds = [cv_fold(mid, 10) for mid in played["match_id"]]
-    assert len(folds) == 100
+    assert len(folds) == 102
     assert all(0 <= f < 10 for f in folds)
     assert set(folds) == set(range(10))  # every fold populated
 

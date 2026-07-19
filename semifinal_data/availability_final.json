@@ -1,0 +1,22 @@
+{
+  "as_of": "2026-07-16 (post-semifinal sweep, for Spain-Argentina final 2026-07-19)",
+  "note": "Scoped to the final (Spain vs Argentina) only. 3rd-place-match items (France/England) removed \u2014 re-sweep separately if/when that match is modeled.",
+  "suspensions": [],
+  "card_watch": [
+    {
+      "team": "Argentina",
+      "player": "Lisandro Martinez",
+      "position": "Defender",
+      "note": "Yellow card in semifinal (42'), first since post-QF wipe. One more yellow in the final would trigger suspension DURING the final (stop-clock risk, not a pre-match exclusion)."
+    },
+    {
+      "team": "Argentina",
+      "player": "Rodrigo De Paul",
+      "position": "Midfielder",
+      "note": "Yellow card in semifinal (90+3'), first since post-QF wipe. Same in-match risk as above."
+    }
+  ],
+  "confirmed_clean": [
+    "Spain (no cards/injuries surfaced from FRA-ESP semifinal)"
+  ]
+}

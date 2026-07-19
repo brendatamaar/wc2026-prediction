@@ -4,127 +4,127 @@
     {
       "alpha_delta": 0.1,
       "alpha_conf": 0.1,
-      "score": 171.0823885738607
+      "score": 174.07363274610736
     },
     {
       "alpha_delta": 0.1,
       "alpha_conf": 0.3,
-      "score": 170.85564594308175
+      "score": 173.87150218908553
     },
     {
       "alpha_delta": 0.1,
       "alpha_conf": 1.0,
-      "score": 170.60078847825608
+      "score": 173.64316621997364
     },
     {
       "alpha_delta": 0.1,
       "alpha_conf": 3.0,
-      "score": 170.46330492750405
+      "score": 173.51114427484583
     },
     {
       "alpha_delta": 0.1,
       "alpha_conf": 10.0,
-      "score": 170.41031727235043
+      "score": 173.45401539398182
     },
     {
       "alpha_delta": 0.3,
       "alpha_conf": 0.1,
-      "score": 163.87832961719892
+      "score": 167.2618590273927
     },
     {
       "alpha_delta": 0.3,
       "alpha_conf": 0.3,
-      "score": 163.70909643908277
+      "score": 167.10207270854448
     },
     {
       "alpha_delta": 0.3,
       "alpha_conf": 1.0,
-      "score": 163.57264915216658
+      "score": 166.98240585257918
     },
     {
       "alpha_delta": 0.3,
       "alpha_conf": 3.0,
-      "score": 163.6071382974389
+      "score": 167.02134014723143
     },
     {
       "alpha_delta": 0.3,
       "alpha_conf": 10.0,
-      "score": 163.80678924157291
+      "score": 167.20408906700118
     },
     {
       "alpha_delta": 1.0,
       "alpha_conf": 0.1,
-      "score": 161.40890682390216
+      "score": 164.9381570907466
     },
     {
       "alpha_delta": 1.0,
       "alpha_conf": 0.3,
-      "score": 161.38308734851364
+      "score": 164.90975382481776
     },
     {
       "alpha_delta": 1.0,
       "alpha_conf": 1.0,
-      "score": 161.6146820716067
+      "score": 165.13346436884322
     },
     {
       "alpha_delta": 1.0,
       "alpha_conf": 3.0,
-      "score": 162.1664573674814
+      "score": 165.67168158928965
     },
     {
       "alpha_delta": 1.0,
       "alpha_conf": 10.0,
-      "score": 163.28224897266728
+      "score": 166.75914322711247
     },
     {
       "alpha_delta": 3.0,
       "alpha_conf": 0.1,
-      "score": 164.36882353913086
+      "score": 168.1384542219305
     },
     {
       "alpha_delta": 3.0,
       "alpha_conf": 0.3,
-      "score": 164.4398861846799
+      "score": 168.19948179503405
     },
     {
       "alpha_delta": 3.0,
       "alpha_conf": 1.0,
-      "score": 164.97169769578355
+      "score": 168.70504601334196
     },
     {
       "alpha_delta": 3.0,
       "alpha_conf": 3.0,
-      "score": 165.9129982624583
+      "score": 169.60616818316817
     },
     {
       "alpha_delta": 3.0,
       "alpha_conf": 10.0,
-      "score": 167.79790663623305
+      "score": 171.43956101554468
     },
     {
       "alpha_delta": 10.0,
       "alpha_conf": 0.1,
-      "score": 168.45830029917641
+      "score": 172.523778796285
     },
     {
       "alpha_delta": 10.0,
       "alpha_conf": 0.3,
-      "score": 168.55600730011838
+      "score": 172.61253965299488
     },
     {
       "alpha_delta": 10.0,
       "alpha_conf": 1.0,
-      "score": 169.20599748068267
+      "score": 173.23864049430674
     },
     {
       "alpha_delta": 10.0,
       "alpha_conf": 3.0,
-      "score": 170.29715067187269
+      "score": 174.28980487642644
     },
     {
       "alpha_delta": 10.0,
       "alpha_conf": 10.0,
-      "score": 172.48323428489073
+      "score": 176.42116380599492
     }
   ],
   "selected": {

@@ -1,0 +1,214 @@
+{
+  "_metadata": {
+    "purpose": "Match-level FIFA-official + Sofascore team stats for the two semifinals",
+    "sources": [
+      "FIFA.com match centre",
+      "Sofascore match reports",
+      "ESPN box scores",
+      "Opta Analyst"
+    ],
+    "cross_validation": "xG independently confirmed by ESPN, Sofascore, and community dataset for both matches",
+    "verified": true
+  },
+  "FRA-ESP_2026-07-14": {
+    "score": "France 0-2 Spain",
+    "xg": "France 0.30 - Spain 1.63",
+    "possession_pct": {
+      "France": 46,
+      "Spain": 45,
+      "contested": 9
+    },
+    "goals": {
+      "France": {
+        "total": 0,
+        "inside_pa": 0,
+        "outside_pa": 0
+      },
+      "Spain": {
+        "total": 2,
+        "inside_pa": 2,
+        "outside_pa": 0
+      }
+    },
+    "assists": {
+      "France": 0,
+      "Spain": 1
+    },
+    "attempts": {
+      "France": {
+        "total": 10,
+        "on_target": 3,
+        "off_target": 6,
+        "inside_pa": 4,
+        "outside_pa": 6
+      },
+      "Spain": {
+        "total": 10,
+        "on_target": 2,
+        "off_target": 6,
+        "inside_pa": 5,
+        "outside_pa": 5
+      }
+    },
+    "big_chances": {
+      "France": 0,
+      "Spain": 3
+    },
+    "duels_won_pct": {
+      "France": 44.1,
+      "Spain": 55.9
+    },
+    "aerials_won": {
+      "France": "8/25",
+      "Spain": "17/25"
+    },
+    "tackles": {
+      "France": 14,
+      "Spain": 22
+    },
+    "clearances": {
+      "France": 11,
+      "Spain": 22
+    },
+    "recoveries": {
+      "France": 46,
+      "Spain": 50
+    },
+    "errors_leading_to_shot": {
+      "France": 2,
+      "Spain": 0
+    },
+    "goalkeeping": {
+      "France": {
+        "player": "Mike Maignan",
+        "saves": 0,
+        "goals_prevented": -0.43
+      },
+      "Spain": {
+        "player": "Unai Simon",
+        "saves": 3,
+        "goals_prevented": 0.07
+      }
+    },
+    "notable": [
+      "France's 0.30 xG faced was their lowest in a World Cup match in 60 years (Opta)",
+      "Spain's tournament-long defensive record held under the biggest test",
+      "Saliba (France CB) injured off 30', replaced by Lacroix"
+    ],
+    "attendance": 70176,
+    "venue": "AT&T Stadium, Arlington/Dallas"
+  },
+  "ENG-ARG_2026-07-15": {
+    "score": "England 1-2 Argentina",
+    "xg": "England 0.53 - Argentina 1.84",
+    "xg_first_half": {
+      "England": 0.05,
+      "Argentina": 0.03
+    },
+    "possession_pct": {
+      "England": 35,
+      "Argentina": 56,
+      "contested": 9
+    },
+    "possession_pct_fulltime_alt_source": {
+      "England_pct": 36,
+      "Argentina_pct": 64,
+      "note": "Sofascore reports 64% for Argentina full-match vs FIFA's 56% snippet \u2014 provider discrepancy, flagged not reconciled"
+    },
+    "goals": {
+      "England": {
+        "total": 1,
+        "inside_pa": 1,
+        "outside_pa": 0
+      },
+      "Argentina": {
+        "total": 2,
+        "inside_pa": 1,
+        "outside_pa": 1
+      }
+    },
+    "assists": {
+      "England": 1,
+      "Argentina": 2
+    },
+    "attempts": {
+      "England": {
+        "total": 5,
+        "on_target": 2,
+        "inside_pa": 2,
+        "outside_pa": 3
+      },
+      "Argentina": {
+        "total": 15,
+        "on_target": 5,
+        "inside_pa": 7,
+        "outside_pa": 8
+      }
+    },
+    "passes": {
+      "England": 324,
+      "Argentina": 590
+    },
+    "corners": {
+      "England": 1,
+      "Argentina": 6
+    },
+    "fouls": {
+      "England": 7,
+      "Argentina": 12,
+      "total": 19
+    },
+    "dribbles": {
+      "England": "8/19",
+      "Argentina": "12/15 (80%)"
+    },
+    "interceptions": {
+      "England": 9,
+      "Argentina": 7
+    },
+    "aerial_duels_won_pct": {
+      "England": 55
+    },
+    "goalkeeping": {
+      "England": {
+        "player": "Jordan Pickford",
+        "saves": 3,
+        "goals_prevented": -0.62
+      },
+      "Argentina": {
+        "player": "Emiliano Martinez",
+        "saves": 1,
+        "goals_prevented": "~neutral (near 0)"
+      }
+    },
+    "cards": [
+      {
+        "minute": "37",
+        "player": "Elliot Anderson",
+        "team": "England",
+        "card": "yellow"
+      },
+      {
+        "minute": "42",
+        "player": "Lisandro Martinez",
+        "team": "Argentina",
+        "card": "yellow"
+      },
+      {
+        "minute": "90+3",
+        "player": "Rodrigo De Paul",
+        "team": "Argentina",
+        "card": "yellow",
+        "reason": "unsporting behavior"
+      }
+    ],
+    "notable": [
+      "Cagey 0-0 first half (both teams under 0.1 xG) exploded into all 3 goals after the break",
+      "Argentina subs De Paul/Montiel/Otamendi (72') coincided with a clear shift in territory and xG",
+      "Messi: 2 assists (Fernandez 85', L. Martinez 90+2'), Player of the Match",
+      "L. Martinez and De Paul yellow cards carry into the final (first cards since post-QF wipe)"
+    ],
+    "venue": "Mercedes-Benz Stadium, Atlanta",
+    "capacity": 71000
+  }
+}

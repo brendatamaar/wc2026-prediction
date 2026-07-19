@@ -1,24 +1,9 @@
 {
-  "as_of": "2026-07-15",
-  "note": "MUST be refreshed with a news sweep for all four squads shortly before each kickoff.",
-  "suspensions": [
-    {
-      "team": "England",
-      "player": "Jarell Quansah",
-      "position": "Defender",
-      "out_for": [
-        "Semifinal vs Argentina (2026-07-15)"
-      ],
-      "reason": "FIFA two-match ban for serious foul play (red card, R16 vs Mexico, 2026-07-06, min 54). First match served in QF vs Norway.",
-      "returns": "Final, if England qualify"
-    }
-  ],
-  "injury_watch": [
-
-  ],
+  "as_of": "2026-07-16 (post-semifinal sweep, for Spain-Argentina final 2026-07-19)",
+  "note": "Scoped to the final (Spain vs Argentina) only. 3rd-place-match items (France/England) removed — re-sweep separately if/when that match is modeled.",
+  "suspensions": [],
+  "card_watch": [],
   "confirmed_clean": [
-    "France",
-    "Spain",
-    "Argentina"
+    "Spain", "Argentine"
   ]
 }

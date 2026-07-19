@@ -99,5 +99,7 @@ match_id,date,stage,home_team,away_team,home_score,away_score,home_xg,away_xg,re
 98,2026-07-10,Quarter-finals,Spain,Belgium,2,1,2.08,0.37,Regular,90,Played
 99,2026-07-11,Quarter-finals,Norway,England,1,2,0.77,0.96,AET,120,Played
 100,2026-07-12,Quarter-finals,Argentina,Switzerland,3,1,2.0,0.53,AET,120,Played
-101,2026-07-14,Semi-finals,France,Spain,,,,,,,Scheduled
-102,2026-07-15,Semi-finals,England,Argentina,,,,,,,Scheduled
+101,2026-07-14,Semi-finals,France,Spain,0,2,0.30,1.63,Regular,90,Played
+102,2026-07-15,Semi-finals,England,Argentina,1,2,0.53,1.84,Regular,90,Played
+103,2026-07-18,Third place,France,England,,,,,,,Scheduled
+104,2026-07-19,Final,Spain,Argentina,,,,,,,Scheduled

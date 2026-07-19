@@ -14,7 +14,7 @@ from wc2026.cli import main
 GOLDEN_DIR = Path(__file__).resolve().parent / "golden"
 
 
-@pytest.mark.parametrize("match", ["FRA-ESP", "ENG-ARG"])
+@pytest.mark.parametrize("match", ["ESP-ARG"])
 @pytest.mark.parametrize("model", ["b", "c"])
 def test_predict_stdout_matches_golden_file(
     match: str, model: str, repo_root: Path, monkeypatch: pytest.MonkeyPatch, capsys
